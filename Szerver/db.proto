@@ -1,0 +1,289 @@
+syntax = "proto3";
+
+option csharp_namespace = "CarGrpc";
+
+package car;
+import "google/protobuf/timestamp.proto";
+
+message InsertCarRequest {
+  int32 carId = 1;
+  string licenseplate = 2;
+  string drive = 3;
+  bool newcar = 4;
+}
+
+message InsertCarResponse {
+  string message = 1;
+}
+
+message InsertRentalRequest{
+	int32 rentalId = 1;
+	int32 carId = 2;
+	google.protobuf.Timestamp rdate = 3;
+	google.protobuf.Timestamp from = 4;
+	google.protobuf.Timestamp to = 5;
+	double distance = 6;
+}
+
+message InsertRentalResponse{
+	string message = 1;
+}
+
+message DeleteCarRequest{
+	int32 carId = 1;
+	string licenseplate = 2;
+	string drive = 3;
+	bool newcar = 4;	
+	bool WhereId = 5;
+	bool WhereNewcar = 6;
+	int32 numberOfWheres = 7;
+}
+
+message DeleteCarResponse{
+	string message = 1;
+}
+
+message ShowCarRequest{
+	int32 carId = 1;
+	string licenseplate = 2;
+	string drive = 3;
+	bool newcar = 4;	
+	bool WhereId = 5;
+	bool WhereNewcar = 6;
+}
+
+message CarInfo {
+  int32 carId = 1;
+  string licenseplate = 2;
+  string drive = 3;
+  bool newcar = 4;
+}
+
+message ShowCarResponse{
+	string message = 1;
+	repeated CarInfo cars = 2;
+}
+
+message ShowRentalsOnSpecificDateRequest{
+	string from = 1;
+	string to = 2;
+}
+
+message ShowRentalsOnSpecificDateResponse{
+	string message = 1;
+	repeated string plates = 2;
+}
+
+message CarLicesnsePlateForTask02{
+	string licenseplate = 1;
+}
+
+message UpdateCarRequest{
+	int32 carId = 1;
+	string licenseplate = 2;
+	string drive = 3;
+	bool newcar = 4;	
+	bool WhereId = 5;
+	bool WhereNewcar = 6;
+	int32 numberOfWheres = 7;
+	int32 numberOfSets = 8;
+	bool SetId = 9;
+	bool SetNewcar = 10; //true = valtoztatunk, false = nem valtoztatunk
+	bool SetNewLicenseplate = 11;
+	bool SetNewDrive = 12;
+	int32 NewId = 13;
+	string NewLicenseplate = 14;
+	string NewDrive = 15;
+	bool ChangeNewcar = 16; //ha a SetNewcar true volt, akkor itt megadjuk, hogy mire valtoztatunk
+}
+
+message UpdateCarResponse{
+	string message = 1;
+}
+
+message ShowDistancesRequest{}
+
+message ShowDistancesResponse{
+	string message = 1;
+	repeated DistanceByLicenseplate distances = 2;
+}
+
+message DistanceByLicenseplate{
+	string licenseplate = 1;
+	double distance = 2;
+}
+
+message ShowRentalRequest{
+	int32 id = 1; //rentals.id
+	int32 carId = 2; //rentals.carId
+	google.protobuf.Timestamp rdate = 3;
+	google.protobuf.Timestamp from = 4;
+	google.protobuf.Timestamp to = 5;
+	double distance = 6;
+	string drive = 35;
+	string licenseplate = 36;
+	bool newcar = 37;
+	int32 carsCarid = 38;
+
+	bool showId = 7; //if we want to show rentals.id
+	bool showcarId = 8; //if we want to show rentals.carid
+	bool showRdate = 9;
+	bool showFrom = 10;
+	bool showTo = 11;
+	bool showDistance = 12;
+	bool showcarscarId = 27; //if we want to show cars.id
+	bool showLicenseplate = 28;
+	bool showDrive = 29;
+	bool showNewcar = 30;
+	int32 NumberOfShows = 25;
+	bool join = 13;
+
+	bool Where = 14;
+	bool whereId = 15; //if we want to filter by rental.id
+	bool whereCarId = 16; //if we want to filter by rental.carid
+	bool whereRdate = 17;
+	bool whereFrom = 18;
+	bool whereTo = 19;
+	bool whereDistance = 20;
+	bool whereLicenseplate = 22;
+	bool whereDrive = 23;
+	bool whereNewcar = 24;
+
+	bool Groupby = 26;
+	string Groupbystring = 31;
+	
+	bool orderby = 32;
+	string orderbystring = 33;
+	bool descendingorder = 34;
+}
+
+message ShowRentalInfo{
+	
+	int32 id = 1;
+	int32 carId = 2;
+	google.protobuf.Timestamp rdate = 3;
+	google.protobuf.Timestamp from = 4;
+	google.protobuf.Timestamp to = 5;
+	double distance = 6;
+    int32 cartablecarId = 7;
+    string licenseplate = 8;
+    string drive = 9;
+    bool newcar = 10;
+
+}
+message ShowRentalResponseJoined{
+	repeated ShowRentalInfo rentallist = 1;
+	string message = 2;
+}
+
+
+message UpdateRentalRequest {
+    // SET - which fields to update
+    int32 NewId = 1;
+    int32 NewCarId = 2;
+    google.protobuf.Timestamp NewRdate = 3;
+    google.protobuf.Timestamp NewFrom = 4;
+    google.protobuf.Timestamp NewTo = 5;
+    double NewDistance = 6;
+
+    bool SetId = 7;
+    bool SetCarId = 8;
+    bool SetRdate = 9;
+    bool SetFrom = 10;
+    bool SetTo = 11;
+    bool SetDistance = 12;
+    int32 NumberOfSets = 13;
+
+    // WHERE - filters
+    bool Where = 14;
+    bool WhereId = 15;
+    bool WhereCarId = 16;
+    bool WhereRdate = 17;
+    bool WhereFrom = 18;
+    bool WhereTo = 19;
+    bool WhereDistance = 20;
+    int32 NumberOfWheres = 21;
+
+	//Old data, used by filters
+	int32 oldId = 22;
+	int32 oldCarId = 23;
+	google.protobuf.Timestamp oldRdate = 24;
+	google.protobuf.Timestamp oldFrom = 25;
+	google.protobuf.Timestamp oldTo = 26;
+	double oldDistance = 27;
+}
+
+message UpdateRentalResponse {
+    string message = 1;
+}
+
+message DeleteRentalsRequest{
+	int32 id = 1;
+    int32 carid = 2;
+    google.protobuf.Timestamp rdate = 3;
+    google.protobuf.Timestamp from = 4;
+    google.protobuf.Timestamp to = 5;
+    double distance = 6;
+	
+    // WHERE - filters
+    bool Where = 14;
+    bool WhereId = 15;
+    bool WhereCarId = 16;
+    bool WhereRdate = 17;
+    bool WhereFrom = 18;
+    bool WhereTo = 19;
+    bool WhereDistance = 20;
+    int32 NumberOfWheres = 21;
+
+}
+
+message DeleteRentalsResponse{
+	string message = 1;
+}
+
+message User{
+	string name = 1;
+	string password = 2;
+	string role = 3;
+}
+message RegisterRequest{
+	User user = 1;
+}
+message RegisterResponse{
+	string message = 1;
+}
+
+message GetUsersRequest{
+	int32 userId = 1;
+	string name = 2;
+	string role = 3;
+	bool whereId = 4;	
+	bool whereName = 5;
+	bool whereRole = 6;
+}
+
+
+message GetUsersResponse{
+	repeated User users = 1;
+	string message = 2;
+}
+
+service CarGrpc {
+  rpc InsertCar(InsertCarRequest) returns (InsertCarResponse);
+  rpc DeleteCar(DeleteCarRequest) returns (DeleteCarResponse);  
+  rpc ShowCar(ShowCarRequest) returns (ShowCarResponse);
+  rpc UpdateCar(UpdateCarRequest) returns (UpdateCarResponse);
+  rpc Task01(ShowCarRequest) returns (ShowCarResponse);
+  rpc Task02(ShowRentalsOnSpecificDateRequest) returns (ShowRentalsOnSpecificDateResponse);
+  rpc Task03(ShowDistancesRequest) returns (ShowDistancesResponse);
+  //TO-DO
+  rpc InsertRental(InsertRentalRequest) returns (InsertRentalResponse);
+  rpc ShowRentalsJoined(ShowRentalRequest) returns (ShowRentalResponseJoined);
+  rpc UpdateRental(UpdateRentalRequest) returns (UpdateRentalResponse);
+  rpc DeleteRentals(DeleteRentalsRequest) returns (DeleteRentalsResponse);
+}
+
+service UserGrpc{
+  rpc GetUsers(GetUsersRequest) returns (GetUsersResponse);
+  rpc Register(RegisterRequest) returns (RegisterResponse);
+}
